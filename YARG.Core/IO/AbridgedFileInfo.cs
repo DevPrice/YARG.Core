@@ -79,7 +79,7 @@ namespace YARG.Core.IO
             return Validate(FullName, in LastWriteTime);
         }
 
-        public static DateTime NormalizedLastWrite(FileInfo info)
+        public static DateTime NormalizedLastWrite(FileSystemInfo info)
         {
             return Normalize(info.LastWriteTimeUtc, info.CreationTimeUtc);
         }
