@@ -225,7 +225,9 @@ public class SongEntryFileSystemTests
     private static UnpackedIniEntry CreateIniEntry()
     {
         var constructor = typeof(UnpackedIniEntry).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance).Single();
-        return (UnpackedIniEntry) constructor.Invoke([SONG, DateTime.MinValue, null, YARG.Core.Song.ChartFormat.Chart]);
+        var ultraStarTail = constructor.GetParameters()[5].ParameterType.GetElementType()!;
+        var noUltraStar = ultraStarTail.GetField("None", BindingFlags.Public | BindingFlags.Static)!.GetValue(null);
+        return (UnpackedIniEntry) constructor.Invoke([SONG, DateTime.MinValue, null, YARG.Core.Song.ChartFormat.Chart, "notes.chart", noUltraStar]);
     }
 
     private static UnpackedRBCONEntry CreateUnpackedCONEntry()
