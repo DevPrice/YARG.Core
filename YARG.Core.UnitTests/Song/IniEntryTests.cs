@@ -275,7 +275,8 @@ public class IniEntryTests
         // TODO: We should probably be creating a test entry, not an actual entry, because it really doesn't like doing certain things in a test environment. But for now, this works.
         Assert.That(FileCollection.TryGetFile(midiPath, out var midi), Is.True);
         Assert.That(FileCollection.TryGetFile(iniPath, out var ini), Is.True);
-        var result = UnpackedIniEntry.ProcessNewEntry(songDirectory, in midi, ChartFormat.Mid, ini, "");
+        var collection = new FileCollection(songDirectory);
+        var result = UnpackedIniEntry.ProcessNewEntry(songDirectory, in midi, ChartFormat.Mid, ini, "", collection);
         Assert.That(result.HasValue, Is.True, $"Expected ini creation to succeed, but got {result.Error}.");
         return result.Value;
     }
