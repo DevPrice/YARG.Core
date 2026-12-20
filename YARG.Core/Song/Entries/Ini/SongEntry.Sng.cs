@@ -365,6 +365,8 @@ namespace YARG.Core.Song
         {
             var entry = new SngEntry(sng.Version, info.FullName, AbridgedFileInfo.NormalizedLastWrite(in info.Stat), format);
             entry._metadata.Playlist = defaultPlaylist;
+            // The package itself is the chart file.
+            entry._lastModifiedTime = info.Stat.LastWriteTimeUtc.ToLocalTime();
 
             using var file = sng.LoadAllBytes(in listing);
             var result = ScanChart(entry, file, sng.Modifiers);
