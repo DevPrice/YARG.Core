@@ -606,8 +606,11 @@ public class UltraStarIniEntryTests
     }
 
     private ScanExpected<UnpackedIniEntry> TryScan(string chartPath)
-        => UnpackedIniEntry.ProcessNewEntry(_songDir, new FileInfo(chartPath), ChartFormat.UltraStar, null, "",
-            new FileCollection(new DirectoryInfo(_songDir)));
+    {
+        Assert.That(FileCollection.TryGetFile(chartPath, out var chart), Is.True);
+        return UnpackedIniEntry.ProcessNewEntry(_songDir, in chart, ChartFormat.UltraStar, null, "",
+            new FileCollection(_songDir));
+    }
 
     private string WriteChart(string fileName, string content)
     {

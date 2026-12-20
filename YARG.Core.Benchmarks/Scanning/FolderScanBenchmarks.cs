@@ -14,7 +14,7 @@ namespace YARG.Core.Benchmarks
     {
         public const string FOLDER_PATH_VAR = "TEST_FOLDER_PATH";
 
-        private DirectoryInfo _folder;
+        private string _folder;
         private FileCollection _collection;
 
         [GlobalSetup]
@@ -22,7 +22,7 @@ namespace YARG.Core.Benchmarks
         {
             string path = Environment.GetEnvironmentVariable(FOLDER_PATH_VAR)
                 ?? throw new Exception("Could not find folder path environment variable!");
-            _folder = new DirectoryInfo(path);
+            _folder = Path.GetFullPath(path);
             _collection = new FileCollection(_folder);
         }
 

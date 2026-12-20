@@ -44,11 +44,11 @@ namespace YARG.Core.Chart.Loaders.UltraStar
     /// </summary>
     internal readonly struct UltraStarChartFile
     {
-        public readonly FileInfo File;
+        public readonly YARGFileSystemEntry File;
         public readonly FixedArray<byte> Data;
         public readonly UltraStarHeader Header;
 
-        public UltraStarChartFile(FileInfo file, FixedArray<byte> data)
+        public UltraStarChartFile(in YARGFileSystemEntry file, FixedArray<byte> data)
         {
             File = file;
             Data = data;

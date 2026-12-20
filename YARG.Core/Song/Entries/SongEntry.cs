@@ -228,6 +228,17 @@ namespace YARG.Core.Song
 
         private protected DateTime _lastModifiedTime;
 
+        /// <summary>
+        /// <see cref="File.GetLastWriteTime(string)"/> through YARGFileSystem: local time, and
+        /// 1601-01-01 UTC (as local time) for a missing path.
+        /// </summary>
+        protected static DateTime GetFileLastWriteTime(string path)
+        {
+            return YARGFileSystem.TryStat(path, out var stat)
+                ? stat.LastWriteTimeUtc.ToLocalTime()
+                : DateTime.FromFileTimeUtc(0).ToLocalTime();
+        }
+
         public override string ToString() { return Artist + " | " + Name; }
 
         public PartValues this[Instrument instrument]
